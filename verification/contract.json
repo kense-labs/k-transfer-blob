@@ -1,0 +1,8 @@
+{
+  "scope": "统一对象存储 URI 解析与打开校验（s3://, gs://, mem://）：验证协议白名单、桶名规则、键路径防越界及只读保护。",
+  "domain": "合法与非法协议、桶名、含 .. 越界对象键及读写模式组合。",
+  "mutant": [
+    "write_mode && read_only",
+    "write_mode && !read_only"
+  ]
+}
