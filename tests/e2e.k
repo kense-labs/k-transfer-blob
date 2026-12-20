@@ -19,5 +19,18 @@ fn main() {
     // 03: mem:// write succeeds when not read_only
     let r3 = transfer_blob::open_blob("mem://ns1/k", true, false);
     assert(r3.ok && r3.scheme == 3 && r3.writable);
+    // diagnostic coverage
+    assert(transfer_blob::blob_diagnostic(0) == "ok");
+    assert(transfer_blob::blob_diagnostic(1) == "malformed_blob_uri");
+    assert(transfer_blob::blob_diagnostic(2) == "unsupported_blob_scheme");
+    assert(transfer_blob::blob_diagnostic(3) == "invalid_bucket_or_unsafe_key");
+    assert(transfer_blob::blob_diagnostic(4) == "write_forbidden_on_readonly_store");
+    assert(transfer_blob::blob_diagnostic(99) == "unknown_blob_error");
+    assert(transfer_blob::blob_diagnostic(-1) == "unknown_blob_error");
+    // edge coverage
+    let e4 = transfer_blob::open_blob("no-scheme", false, false);
+    assert(!e4.ok && e4.rc == 1 && transfer_blob::blob_diagnostic(e4.rc) == "malformed_blob_uri");
+    let e5 = transfer_blob::open_blob("s3://bucket-only", false, false);
+    assert(!e5.ok && e5.rc == 1);
     print("E2E OK");
 }
