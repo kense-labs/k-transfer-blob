@@ -1,6 +1,6 @@
 # k-transfer-blob
 
-K0517 · 统一对象接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0517 · 统一对象接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 统一对象存储 URI 解析与打开校验（s3://, gs://, mem://）：验证协议白名单、桶名规则、键路径防越界及只读保护。
 
@@ -11,7 +11,7 @@ K0517 · 统一对象接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_blob;`：
 
 ```sh
-k add kense-labs/k-transfer-blob --version "^0.1.0"
+k add kense-labs/k-transfer-blob --version "^0.1.1"
 k lock
 k audit
 ```
