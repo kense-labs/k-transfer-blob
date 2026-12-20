@@ -1,6 +1,6 @@
 namespace transfer_blob;
 import std;
-import .internal.core;
+import .internal.transfer_blob_core;
 
 struct BlobHandle {
     ok:       bool = false,
@@ -32,7 +32,7 @@ fn open_blob(uri: const u8[:], write_mode: bool, read_only: bool) -> BlobHandle 
     if sep <= 0 {
         return BlobHandle { ok: false, rc: 1, .. };
     }
-    let sc = core::scheme_id(uri[..sep]);
+    let sc = transfer_blob_core::scheme_id(uri[..sep]);
     if sc == 0 {
         return BlobHandle { ok: false, rc: 2, .. };
     }
@@ -46,7 +46,7 @@ fn open_blob(uri: const u8[:], write_mode: bool, read_only: bool) -> BlobHandle 
     }
     let bucket = rest[..slash];
     let key = rest[slash + 1..];
-    if !core::valid_bucket(bucket) || !core::safe_key(key) {
+    if !transfer_blob_core::valid_bucket(bucket) || !transfer_blob_core::safe_key(key) {
         return BlobHandle { ok: false, rc: 3, .. };
     }
     if write_mode && read_only {

@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_blob_core;
 import std;
 
 // Scheme ID: 1=s3, 2=gs, 3=mem, 0=unsupported
