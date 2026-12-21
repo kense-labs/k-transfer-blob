@@ -10,7 +10,7 @@ struct BlobHandle {
     key_len:  i64  = 0,
 }
 
-fn blob_diagnostic(rc: i64) -> const u8[:] {
+inline fn blob_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_blob_uri"; }
     if rc == 2 { return "unsupported_blob_scheme"; }
@@ -19,7 +19,7 @@ fn blob_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_blob_error";
 }
 
-fn open_blob(uri: const u8[:], write_mode: bool, read_only: bool) -> BlobHandle {
+inline fn open_blob(uri: const u8[:], write_mode: bool, read_only: bool) -> BlobHandle {
     var sep: i64 = -1;
     var i:   i64 = 0;
     while i + 2 < uri.len {
@@ -36,7 +36,7 @@ fn open_blob(uri: const u8[:], write_mode: bool, read_only: bool) -> BlobHandle 
     if sc == 0 {
         return BlobHandle { ok: false, rc: 2, .. };
     }
-    let rest = uri[sep + 3..];
+    let rest = transfer_blob_core::_k_sub(uri[..], sep + 3, uri.len);
     var slash: i64 = -1;
     for j in rest.len {
         if rest[j] == 47 { slash = j; break; }
